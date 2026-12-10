@@ -1,10 +1,11 @@
-import os
+import glob
 from bisect import*
-i=os.listdir('/input')[0]
-d=[*map(int,open('/input/'+i).read().split())]
-p=1;o=''
-while p<len(d):
- n=d[p];p+=1;s=[]
- for x in d[p:p+n]:s[(j:=bisect_left(s,x)):j+1]=[x]
- p+=n;o+='%d\n'%len(s)
-open('/output/'+i[:-2]+'out','w').write(o)
+f=glob.glob('/input/*')[0]
+*d,=map(int,open(f).read().split())
+g=open(f.replace('in','out'),'w')
+p=1
+for _ in[0]*d[0]:
+ n=d[p];p+=1;a=[]
+ for x in d[p:p+n]:
+  a[(j:=bisect_left(a,x)):j+1]=x,
+ p+=n;print(len(a),file=g)
